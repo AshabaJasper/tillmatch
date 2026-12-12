@@ -175,3 +175,23 @@ form select {
     height: 8px;
   }
 }
+
+.balance {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.balance summary {
+  font-weight: 620;
+  cursor: pointer;
+  color: var(--accent);
+}
+.balance .row {
+  margin: 12px 0;
+}
+.balance span {
+  display: grid;
+}
+.balance .note {
+  max-width: 85ch;
+}

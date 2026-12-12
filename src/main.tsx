@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Check, Download, Upload, Combine } from "lucide-react";
 import { Frame, fmt, pct } from "./ui";
 import {
+  auditTotals,
   parseBatch,
   reconcile,
   explanations,
@@ -31,6 +32,8 @@ function App() {
   const [selected, select] = useState(2),
     [filter, choose] = useState(-1),
     [error, fail] = useState("");
+  const [revision, bumpRevision] = useState(0);
+  const totals = useMemo(() => auditTotals(rows), [rows]);
   const [flags, mark] = useState<Map<string, string>>(new Map());
   const file = useRef<HTMLInputElement>(null),
     aside = useRef<HTMLElement>(null);
@@ -40,6 +43,7 @@ function App() {
   const current = rows[selected];
   function reset(b: Batch) {
     set(b);
+    bumpRevision((v) => v + 1);
     select(0);
     choose(-1);
     mark(new Map());
@@ -147,7 +151,29 @@ function App() {
           ))}
         </div>
       </section>
-      <div className="desk">
+      <details className="balance">
+        <summary>Batch totals · UGX {fmt(totals.delta)} net difference</summary>
+        <div className="row wrap between">
+          <span>
+            Sales <b>{fmt(totals.gross)}</b>
+          </span>
+          <span>
+            Payouts <b>{fmt(totals.net)}</b>
+          </span>
+          <span>
+            Fees <b>{fmt(totals.fee)}</b>
+          </span>
+          <span>
+            Absolute differences <b>{fmt(totals.absolute)}</b>
+          </span>
+        </div>
+        <p className="note">
+          Net difference adds fees to payouts and subtracts sales. Absolute
+          differences count each gap separately. Both include unmatched and
+          duplicate rows and can’t establish a loss.
+        </p>
+      </details>
+      <div className="desk" key={revision}>
         <div className="scroll" key={filter}>
           <table>
             <thead>
@@ -207,7 +233,8 @@ function App() {
             </summary>
             {[...current.sales, ...current.receipts].map((e, i) => (
               <p key={i}>
-                {e.id} · {e.ref} · {fmt(e.amount)}{" "}
+                {"fee" in e ? "Provider" : "Ledger"} · {e.id} · {e.ref} ·{" "}
+                {fmt(e.amount)}{" "}
                 {"fee" in e ? " + " + fmt(Number(e.fee)) + " fee" : ""}
               </p>
             ))}

@@ -6,7 +6,7 @@
 
 TillMatch lines up sales with mobile money statements. It keeps recorded fees separate from unexplained differences, flags reused references and preserves both sides of a discrepancy. A browser review desk and a SQLite importer share the same matching logic.
 
-**Try it** &nbsp; Open **Exceptions**, inspect TX-882343 and expand its source rows. Flag it for verification and export the JSON. Compare that with TX-882342, where a recorded fee fully explains the difference.
+**Try it** &nbsp; Open **Exceptions**, inspect TX-882343 and expand its source rows. Flag it for verification and export the JSON. Switch to **Fees** and compare TX-882342, where a recorded fee fully explains the difference.
 
 [![Settlement table with the selected UGX 1,500 variance and source record inspector](docs/demo.png)](https://tillmatch-ashaba.vercel.app)
 
@@ -22,6 +22,10 @@ TillMatch lines up sales with mobile money statements. It keeps recorded fees se
 | Collision | 1 | At least one side has duplicate references |
 
 The 64 groups produce six exceptions. A repeated reference stays in review even when the totals balance. Every input row belongs to exactly one group.
+
+### Why report two totals?
+
+In the sample, UGX 1,994,500 in payouts plus UGX 5,500 in fees falls UGX 32,500 short of UGX 2,032,500 in sales. Open **Batch totals** to see why that number alone is incomplete. Adding the magnitude of each discrepancy gives UGX 107,500. Overpayments and underpayments partially cancel in the signed total. A duplicated receipt can inflate both measures, so review the underlying rows before drawing conclusions.
 
 ## Keep an audit trail
 

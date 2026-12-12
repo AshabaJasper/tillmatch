@@ -2,7 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { archive } from "../cli/archive.ts";
-import { parseBatch, reconcile, isException } from "../src/match.ts";
+import {
+  auditTotals,
+  parseBatch,
+  reconcile,
+  isException,
+} from "../src/match.ts";
 import { sample } from "../src/example.ts";
 const raw = JSON.stringify(sample());
 const batch = parseBatch(raw);
@@ -71,4 +76,25 @@ test("a write failure rolls back the entire batch", () => {
     rows.length,
   );
   db.close();
+});
+
+test("offsetting variances are visible even when net is zero", () => {
+  const a = sample();
+  const b = { ledger: a.ledger.slice(0, 2), provider: a.provider.slice(0, 2) };
+  b.provider[0].amount += 500;
+  b.provider[1].amount -= 500;
+  const result = auditTotals(reconcile(b));
+  assert.equal(result.delta, 0);
+  assert.equal(result.absolute, 1000);
+});
+test("batch totals tie out to the original statements", () => {
+  const totals = auditTotals(rows);
+  assert.equal(totals.net + totals.fee - totals.gross, totals.delta);
+  assert.deepEqual(totals, {
+    gross: 2032500,
+    net: 1994500,
+    fee: 5500,
+    delta: -32500,
+    absolute: 107500,
+  });
 });

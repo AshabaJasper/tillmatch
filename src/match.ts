@@ -118,3 +118,16 @@ export const explanations: Record<Status, string> = {
   Collision:
     "Several rows share a reference. Review each source ID before assigning a receipt.",
 };
+
+/** Keep the signed imbalance separate from the total magnitude of discrepancies. */
+export function auditTotals(rows: Result[]) {
+  const totals = { gross: 0, net: 0, fee: 0, delta: 0, absolute: 0 };
+  for (const r of rows) {
+    totals.gross += r.gross;
+    totals.net += r.net;
+    totals.fee += r.fee;
+    totals.delta += r.delta;
+    totals.absolute += Math.abs(r.delta);
+  }
+  return totals;
+}
