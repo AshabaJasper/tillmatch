@@ -1,6 +1,6 @@
 # TillMatch
 
-[![Verify](https://github.com/AshabaJasper/tillmatch/actions/workflows/check.yml/badge.svg)](https://github.com/AshabaJasper/tillmatch/actions/workflows/check.yml) &nbsp; **[Open live demo](https://tillmatch-ashaba.vercel.app)** · [Design notes](docs/design.md) · [MIT license](LICENSE) · [Ashaba Joshua Jasper](https://ashabajasper.dev)
+[![Verify](https://github.com/AshabaJasper/tillmatch/actions/workflows/check.yml/badge.svg)](https://github.com/AshabaJasper/tillmatch/actions/workflows/check.yml) &nbsp; **[Open live demo](https://ashabajasper.github.io/AshabaJasper/tillmatch/)** · [Vercel](https://tillmatch-ashaba.vercel.app) · [Design notes](docs/design.md) · [MIT license](LICENSE) · [Ashaba Joshua Jasper](https://ashabajasper.dev)
 
 **A shop records UGX 50,000. The provider pays UGX 48,500. Where did the other 1,500 go?**
 
@@ -8,7 +8,7 @@ TillMatch lines up sales with mobile money statements. It keeps recorded fees se
 
 **Try it** &nbsp; Open **Exceptions**, inspect TX-882343 and expand its source rows. Flag it for verification and export the JSON. Switch to **Fees** and compare TX-882342, where a recorded fee fully explains the difference.
 
-[![Settlement table with the selected UGX 1,500 variance and source record inspector](docs/demo.png)](https://tillmatch-ashaba.vercel.app)
+[![Settlement table with the selected UGX 1,500 variance and source record inspector](docs/demo.png)](https://ashabajasper.github.io/AshabaJasper/tillmatch/)
 
 ## What the sample contains
 
