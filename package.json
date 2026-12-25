@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "report": "node --experimental-strip-types cli/report.ts",
     "preview": "vite preview"
   },
   "dependencies": {
